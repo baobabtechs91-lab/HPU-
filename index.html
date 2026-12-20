@@ -239,8 +239,12 @@
               <li>Business platforms</li>
               <li>Website optimization</li>
             </ul>
-            <a class="text-link service-cta" href="#contact" data-service="Web Development">
-              Explore This Service <span aria-hidden="true">↗</span>
+            <p class="quote-copy">
+              For a tailored quote, tell us about your website or web application, its goals and
+              your timeline.
+            </p>
+            <a class="button button-secondary service-quote" href="#project-form" data-quote-service="Web Development">
+              Request a Web Development Quote <span aria-hidden="true">↗</span>
             </a>
           </div>
 
@@ -285,8 +289,12 @@
               <li>KPI reporting</li>
               <li>Data visualization</li>
             </ul>
-            <a class="text-link service-cta" href="#contact" data-service="Data Analytics">
-              Explore This Service <span aria-hidden="true">↗</span>
+            <p class="quote-copy">
+              For a tailored quote, tell us about your data sources, reporting needs and
+              decision-making goals.
+            </p>
+            <a class="button button-secondary service-quote" href="#project-form" data-quote-service="Data Analytics">
+              Request a Data Analytics Quote <span aria-hidden="true">↗</span>
             </a>
           </div>
 
@@ -338,8 +346,12 @@
               <li>Customer segmentation</li>
               <li>Advanced data visualization</li>
             </ul>
-            <a class="text-link service-cta" href="#contact" data-service="Data Science">
-              Explore This Service <span aria-hidden="true">↗</span>
+            <p class="quote-copy">
+              For a tailored quote, tell us about your data, the questions you want to answer and
+              your timeline.
+            </p>
+            <a class="button button-secondary service-quote" href="#project-form" data-quote-service="Data Science">
+              Request a Data Science Quote <span aria-hidden="true">↗</span>
             </a>
           </div>
 
@@ -509,6 +521,12 @@
         </div>
 
         <form class="contact-form reveal" id="project-form" novalidate data-contact-form>
+          <div class="form-intro">
+            <h3 data-quote-title>Request a project quote</h3>
+            <p data-quote-description>
+              Share a few details about your project to start a tailored quote request.
+            </p>
+          </div>
           <div class="form-row">
             <label for="name">Name</label>
             <input id="name" name="name" type="text" autocomplete="name" required />
@@ -529,12 +547,18 @@
               <option value="Web Development">Web Development</option>
               <option value="Data Analytics">Data Analytics</option>
               <option value="Data Science">Data Science</option>
-              <option value="Not sure yet">Not sure yet</option>
+              <option value="Not sure yet" selected>Not sure yet</option>
             </select>
           </div>
-          <div class="form-row">
+          <div class="form-row form-row-full">
             <label for="message">Tell us about your project</label>
-            <textarea id="message" name="message" rows="5" required></textarea>
+            <textarea
+              id="message"
+              name="message"
+              rows="5"
+              placeholder="Tell us about your project, goals and timeline…"
+              required
+            ></textarea>
             <span class="field-error" data-error-for="message"></span>
           </div>
           <button class="button form-submit" type="submit">Send Project Inquiry</button>
