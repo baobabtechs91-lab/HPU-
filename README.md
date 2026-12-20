@@ -21,6 +21,6 @@ Open `http://localhost:8080`.
 ## Prototype notes
 
 - Portfolio pieces are clearly labeled as concept demonstrations.
-- The contact form validates locally, simulates submission and does not send or store data.
+- Each service links to a quote request form customized for that service. The form validates locally, simulates submission and does not send or store data.
 - Social profiles, privacy policy and legal notice are placeholders to configure before launch.
 - Additional independent sites can be added under `sites/`.

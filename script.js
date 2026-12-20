@@ -68,16 +68,64 @@ if (reduceMotion.matches || !("IntersectionObserver" in window)) {
   revealItems.forEach((item) => revealObserver.observe(item));
 }
 
-const serviceSelect = document.querySelector("[data-service-select]");
-document.querySelectorAll("[data-service]").forEach((link) => {
-  link.addEventListener("click", () => {
-    if (serviceSelect) serviceSelect.value = link.dataset.service;
-  });
-});
-
 const form = document.querySelector("[data-contact-form]");
 const formStatus = document.querySelector("[data-form-status]");
 const submitButton = form?.querySelector("[type='submit']");
+const serviceSelect = document.querySelector("[data-service-select]");
+const quoteTitle = document.querySelector("[data-quote-title]");
+const quoteDescription = document.querySelector("[data-quote-description]");
+const messageField = form?.elements.message;
+
+const quoteCopy = {
+  "Web Development": {
+    title: "Request a Web Development quote",
+    description: "Tell us about your website or web application, its goals and your timeline.",
+    placeholder: "Describe your website or web application, goals and timeline…",
+    submit: "Request Web Development Quote",
+  },
+  "Data Analytics": {
+    title: "Request a Data Analytics quote",
+    description: "Tell us about your data sources, reporting needs and decision-making goals.",
+    placeholder: "Describe your data sources, reporting needs and objectives…",
+    submit: "Request Data Analytics Quote",
+  },
+  "Data Science": {
+    title: "Request a Data Science quote",
+    description: "Tell us about your data, the questions you want to answer and your timeline.",
+    placeholder: "Describe your data, the questions you want to answer and your timeline…",
+    submit: "Request Data Science Quote",
+  },
+  "Not sure yet": {
+    title: "Request a project quote",
+    description: "Share a few details about your project to start a tailored quote request.",
+    placeholder: "Tell us about your project, goals and timeline…",
+    submit: "Send Project Inquiry",
+  },
+};
+
+const setQuoteService = (service) => {
+  const copy = quoteCopy[service];
+  if (serviceSelect) serviceSelect.value = service;
+  if (!copy) return;
+
+  if (quoteTitle) quoteTitle.textContent = copy.title;
+  if (quoteDescription) quoteDescription.textContent = copy.description;
+  if (messageField) messageField.placeholder = copy.placeholder;
+  if (submitButton) submitButton.textContent = copy.submit;
+};
+
+document.querySelectorAll("[data-quote-service]").forEach((link) => {
+  link.addEventListener("click", () => {
+    const service = link.dataset.quoteService;
+    setQuoteService(service);
+    if (formStatus) {
+      formStatus.classList.remove("success");
+      formStatus.textContent = `${service} quote request selected.`;
+    }
+  });
+});
+
+serviceSelect?.addEventListener("change", () => setQuoteService(serviceSelect.value));
 
 const setFieldError = (field, message) => {
   const error = form.querySelector(`[data-error-for='${field.name}']`);
@@ -124,7 +172,7 @@ form?.addEventListener("submit", (event) => {
     form.querySelectorAll("[aria-invalid]").forEach((field) => field.setAttribute("aria-invalid", "false"));
     form.querySelectorAll(".field-error").forEach((error) => (error.textContent = ""));
     submitButton.disabled = false;
-    submitButton.textContent = "Send Project Inquiry";
+    setQuoteService("Not sure yet");
     formStatus.textContent = "Prototype complete — your inquiry was validated locally. No data was sent.";
     formStatus.classList.add("success");
   }, 700);

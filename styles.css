@@ -545,6 +545,16 @@ svg {
   color: var(--muted);
 }
 
+.service-copy .quote-copy {
+  max-width: 520px;
+  margin: 1.5rem 0 1rem;
+  font-size: 0.86rem;
+}
+
+.service-quote span {
+  margin-left: 0.5rem;
+}
+
 .capability-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1152,12 +1162,29 @@ svg {
   background: var(--surface);
 }
 
+.form-intro {
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+
+.form-intro h3 {
+  margin-bottom: 0.5rem;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+}
+
+.form-intro p {
+  max-width: 620px;
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
 .form-row {
   display: grid;
   gap: 0.35rem;
 }
 
-.form-row:nth-child(5),
+.form-row-full,
 .form-submit,
 .form-status,
 .form-note {
@@ -1593,7 +1620,8 @@ svg {
   }
 
   .hero-actions .button,
-  .final-actions .button {
+  .final-actions .button,
+  .service-quote {
     width: 100%;
   }
 
@@ -1681,7 +1709,7 @@ svg {
     grid-template-columns: 1fr;
   }
 
-  .form-row:nth-child(5),
+  .form-row-full,
   .form-submit,
   .form-status,
   .form-note {
